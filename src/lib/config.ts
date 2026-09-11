@@ -14,7 +14,8 @@
    El popup no necesita autenticación, y cualquier clave que se
    pusiera en el frontend sería visible para todo el mundo.
    ─────────────────────────────────────────────────────────── */
-export const CALENDLY_URL = 'https://calendly.com/digitraffic/valoracion'
+export const CALENDLY_URL =
+  'https://calendly.com/ing-ocastellar/reunion-de-estrategia-digital-cro-y-embudos-de-ventas'
 
 /* Duración real del evento en Calendly. Se muestra junto al CTA del hero,
    así que TIENE que coincidir con lo que está configurado allí: prometer

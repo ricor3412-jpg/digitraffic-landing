@@ -161,9 +161,7 @@
          Un solo contenedor para GA4, Meta Pixel y Google Ads: se añaden
          desde la interfaz de GTM, sin volver a tocar este archivo.
 
-         ⚠️ TODO: sustituye GTM-XXXXXXX por tu ID real
-         (tagmanager.google.com → Admin → ID del contenedor).
-         Mientras el ID sea el placeholder, el script no carga nada.
+         Contenedor real: GTM-NC6LGP96 (tagmanager.google.com).
          ──────────────────────────────────────────────────────────── -->
     <script>
       ;(function (w, d, s, l, i) {
@@ -177,14 +175,14 @@
         j.async = true
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
         f.parentNode.insertBefore(j, f)
-      })(window, document, 'script', 'dataLayer', 'GTM-XXXXXXX')
+      })(window, document, 'script', 'dataLayer', 'GTM-NC6LGP96')
     </script>
   </head>
   <body>
-    <!-- GTM (noscript). ⚠️ TODO: mismo ID que arriba. -->
+    <!-- GTM (noscript). Mismo ID que arriba. -->
     <noscript
       ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+        src="https://www.googletagmanager.com/ns.html?id=GTM-NC6LGP96"
         height="0"
         width="0"
         style="display: none; visibility: hidden"

@@ -142,8 +142,9 @@ llega con la solución.
       · `canonical`, `og:url`, `og:site_name`, `og:image:width/height`, twitter tags.
       · Corregido: el `og:description` prometía "garantía contractual", sección ya
         retirada. Eliminado.
-      · **Google Tag Manager** instalado con guard: si el ID sigue siendo el
-        placeholder `GTM-XXXXXXX`, no carga nada (evita peticiones muertas en dev).
+      · **Google Tag Manager** activo con el contenedor real `GTM-NC6LGP96`
+        (script en `<head>` + `<noscript>` en `<body>`). Conserva el guard que
+        aborta si el ID vuelve a ser el placeholder `GTM-XXXXXXX`.
         Desde GTM se gestionan GA4, Meta Pixel y Google Ads sin tocar código.
       · Dominio usado en todo: `https://digitraffic.co/`.
 
@@ -153,8 +154,9 @@ llega con la solución.
       con tracking a `origin/main`. Material de referencia (mp4/pdf/zip/logos sueltos)
       excluido vía `.gitignore`.
 - [ ] Importar el repo en Vercel y desplegar
-- [ ] **Rellenar el ID de GTM** (`GTM-XXXXXXX` en `index.html`, 2 sitios) y desde GTM
-      añadir GA4 (`G-…`), Meta Pixel y Google Ads (`AW-…`).
+- [x] **ID de GTM rellenado**: `GTM-NC6LGP96` en `index.html` (script + noscript).
+- [ ] Desde la interfaz de GTM añadir GA4 (`G-…`), Meta Pixel y Google Ads (`AW-…`),
+      y publicar el contenedor (si no se publica, el script carga pero no dispara nada).
 - [ ] **Prerenderizado / SSR**: es una SPA de Vite, el HTML llega vacío. Google renderiza
       JS pero tarda; y Meta/LinkedIn/X NO ejecutan JS (solo ven los meta del index, que
       ya están bien). Para SEO robusto, evaluar `vite-plugin-ssr`/prerender o migrar a
@@ -168,7 +170,7 @@ Todo marcado con `⚠️ TODO` en `src/lib/config.ts`:
 
 | # | Qué falta                | Dónde                                    | Bloqueante |
 | - | ------------------------ | ---------------------------------------- | ---------- |
-| 1 | **URL real de Calendly** | `CALENDLY_URL` en `src/lib/config.ts`    | 🔴 Sí — sin esto no se agenda nada |
+| 1 | ~~**URL real de Calendly**~~ | ✅ Hecha: `https://calendly.com/ing-ocastellar/reunion-de-estrategia-digital-cro-y-embudos-de-ventas` en `CALENDLY_URL`. ⚠️ Verificar que `CALENDLY_DURATION` ('1 hora') coincida con la duración real de este evento | — |
 | 2 | Logos de clientes        | `CLIENTS` + archivos en `public/clients/` | 🟠 Alta — la prueba social es texto |
 | 3 | Métricas reales del hero | `src/components/sections/Hero.tsx`       | 🟠 Alta — las cifras son inventadas |
 | 4 | ~~Imagen Open Graph~~    | ✅ Hecha: `public/og-image.jpg` (1200×630), con la marca real | — |
@@ -193,6 +195,16 @@ Todo marcado con `⚠️ TODO` en `src/lib/config.ts`:
 6. **`@import` de Google Fonts debe ir antes que `@import 'tailwindcss'`**,
    o el navegador lo ignora y se pierde la tipografía.
 7. **En Windows `mv` falla** si el dev server sigue vivo. Parar node primero.
+8. **"Esta dirección de Calendly no es válida" ≠ URL mal escrita.** Pasó el
+   2026-07-31: la cuenta tenía dos eventos parecidos — `/valoracion` (1 h, el que
+   usa la landing) y `/valoracion-1` (30 min) — y Calendly **desactivó uno**. Un
+   evento desactivado devuelve 200 con esa misma pantalla de error, igual que un
+   slug inexistente, así que el popup carga y el fallo solo se ve mirándolo.
+   **Primero revisar el estado del evento en Calendly, no la URL del código.**
+   Y no validar con `curl` + `og:title`: la página se renderiza en cliente y los
+   meta tags llegan de forma intermitente — la misma URL responde `og:title` en una
+   petición y nada en la siguiente. La única verificación fiable es abrir la landing
+   y pulsar el CTA.
 
 ---
 
