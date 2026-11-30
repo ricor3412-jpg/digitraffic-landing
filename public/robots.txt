@@ -16,4 +16,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://digitraffic.co/sitemap.xml
+Sitemap: https://shopify.digitraffic.co/sitemap.xml

@@ -216,3 +216,5 @@ Todo marcado con `⚠️ TODO` en `src/lib/config.ts`:
 4. Conectar el repo a Vercel y desplegar.
 5. **Después del lanzamiento:** instalar analítica (GA4 / Clarity) para medir la
    conversión real de la landing — sería irónico que una agencia de CRO no midiera la suya.
+
+- [x] **30-nov, SEO:** la landing vive en `shopify.digitraffic.co`: canonical, `og:url`, imagen OG, JSON-LD `WebSite`/FAQ, `sitemap.xml` y `robots.txt` ahora apuntan a `https://shopify.digitraffic.co/` (antes a `digitraffic.co`, que es la web nueva y competía por la marca). La `Organization` usa `https://www.digitraffic.co/#organization` (la de la web principal). Build OK; sin commit (pendiente de permiso).
